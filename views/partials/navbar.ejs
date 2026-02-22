@@ -1,0 +1,234 @@
+<!-- Unified Navbar Component - Complete and Self-Contained -->
+<!-- Bootstrap 5.3.3 CDN for consistency -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+<!-- Complete Navbar Styles - Override everything -->
+<style>
+    /* FORCE CONSISTENT NAVBAR STYLING */
+    .unified-navbar {
+        background-color: #000000 !important;
+        padding: 20px 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 10000 !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        backdrop-filter: blur(10px) !important;
+    }
+
+    /* Add top padding to body to prevent content overlap */
+    body {
+        padding-top: 100px !important;
+    }
+
+    /* Ensure navbar stays on top always */
+    .navbar.fixed-top {
+        position: fixed !important;
+        top: 0 !important;
+        z-index: 10000 !important;
+    }
+
+    .unified-navbar .container-fluid {
+        max-width: 100% !important;
+        padding: 0 20px !important;
+        margin: 0 !important;
+    }
+
+    .unified-navbar .navbar-brand {
+        padding: 0 !important;
+        margin-right: 30px !important;
+        text-decoration: none !important;
+    }
+
+    .unified-navbar .navbar-brand img {
+        height: 55px !important;
+        width: auto !important;
+        transition: transform 0.3s ease !important;
+        vertical-align: middle !important;
+    }
+
+    .unified-navbar .navbar-brand img:hover {
+        transform: scale(1.05) !important;
+    }
+
+    .unified-navbar .navbar-nav {
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .unified-navbar .nav-item {
+        margin: 0 5px !important;
+        position: relative !important;
+    }
+
+    .unified-navbar .nav-link {
+        color: #ffffff !important;
+        font-weight: 500 !important;
+        font-size: 16px !important;
+        padding: 10px 16px !important;
+        margin: 0 !important;
+        text-decoration: none !important;
+        border-radius: 6px !important;
+        transition: all 0.3s ease !important;
+        display: block !important;
+        white-space: nowrap !important;
+    }
+
+    .unified-navbar .nav-link:hover {
+        color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        text-decoration: none !important;
+    }
+
+    .unified-navbar .nav-link:focus {
+        color: #ffffff !important;
+        outline: none !important;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25) !important;
+    }
+
+    .unified-navbar .navbar-toggler {
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        padding: 8px 12px !important;
+        background: transparent !important;
+    }
+
+    .unified-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25) !important;
+        outline: none !important;
+    }
+
+    .unified-navbar .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 991px) {
+        .unified-navbar .container-fluid {
+            padding: 0 15px !important;
+        }
+
+        .unified-navbar .navbar-nav {
+            margin-top: 15px !important;
+        }
+
+        .unified-navbar .nav-item {
+            margin: 2px 0 !important;
+        }
+
+        .unified-navbar .nav-link {
+            padding: 12px 16px !important;
+        }
+
+        /* Adjust body padding for mobile */
+        body {
+            padding-top: 110px !important;
+        }
+    }
+
+    /* Smooth scroll behavior */
+    html {
+        scroll-behavior: smooth !important;
+    }
+
+    /* Ensure navbar stays above all content */
+    .unified-navbar.fixed-top {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 10000 !important;
+    }
+</style>
+
+<!-- Unified Navbar HTML -->
+<nav class="navbar navbar-expand-lg navbar-dark unified-navbar fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand"
+            href="<%= typeof userType !== 'undefined' && userType === 'owner' ? '/owner' : '/index1' %>">
+            <img src="/images/logo1.png" alt="Hostel Spot Logo">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#unifiedNavbar"
+            aria-controls="unifiedNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="unifiedNavbar">
+            <ul class="navbar-nav">
+                <!-- Home Link -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="<%= typeof userType !== 'undefined' && userType === 'owner' ? '/owner' : '/index1' %>">Home</a>
+                </li>
+
+                <!-- Dynamic Links based on user type -->
+                <% if (typeof userType !=='undefined' && userType==='owner' ) { %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/owner/add-hostel">Add Hostel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/owner/my-hostels">My Hostels</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/owner/inquiries">
+                            <i class="fas fa-envelope"></i> Inquiries
+                        </a>
+                    </li>
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/user/search">Search</a>
+                        </li>
+                        <% if (authenticated) { %>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/user/my-inquiries">
+                                    <i class="fas fa-history"></i> My Inquiries
+                                </a>
+                            </li>
+                            <% } %>
+                                <% } %>
+
+                                    <!-- Common Links -->
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/user/contact">Contact</a>
+                                    </li>
+                                    <% if (typeof userType==='undefined' || userType !=='owner' ) { %>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="/user/about">About us</a>
+                                        </li>
+                                        <% } %>
+
+                                            <!-- Authentication Section -->
+                                            <% if (authenticated) { %>
+                                                <!-- Logged in user - Show user info and logout -->
+                                                <% if (username) { %>
+                                                    <li class="nav-item">
+                                                        <span class="nav-link text-light">Welcome, <%= username %>
+                                                                </span>
+                                                    </li>
+                                                    <% } %>
+                                                        <li class="nav-item">
+                                                            <a class="nav-link" href="/logout">Logout</a>
+                                                        </li>
+                                                        <% } else { %>
+                                                            <!-- Guest user -->
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" href="/login">Login</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" href="/signUp">Sign Up</a>
+                                                            </li>
+                                                            <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>

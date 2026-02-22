@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= hostel.hostelName %> - HostelSpot
+    </title>
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: lightcyan !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 110px;
+        }
+
+        .hostel-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hostel-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hostel-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .section-title i {
+            color: #3498db;
+            font-size: 1.3rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .info-item i {
+            color: #3498db;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 0.5rem;
+        }
+
+        .price-card h5 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #e8f5e8;
+            border-radius: 25px;
+            margin: 0.25rem;
+            font-weight: 500;
+        }
+
+        .amenity-item i {
+            color: #27ae60;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(243, 156, 18, 0.4);
+            color: white;
+        }
+
+        .badge-custom {
+            background: #3498db;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .hostel-header h1 {
+                font-size: 2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Include Navbar -->
+    <%- include('partials/navbar', { userType: userType, username: username, userDetails: userDetails }) %>
+
+        <!-- Hostel Header -->
+        <div class="hostel-header">
+            <div class="container">
+                <h1>
+                    <%= hostel.hostelName %>
+                </h1>
+                <p><i class="fas fa-map-marker-alt"></i>
+                    <%= hostel.address %>
+                </p>
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <% if (hostel.hostelType) { %>
+                        <span class="badge badge-custom"><i class="fas fa-users"></i>
+                            <%= hostel.hostelType.charAt(0).toUpperCase() + hostel.hostelType.slice(1) %>
+                        </span>
+                        <% } %>
+                            <% if (hostel.bathroomType) { %>
+                                <span class="badge badge-custom"><i class="fas fa-bath"></i>
+                                    <%= hostel.bathroomType.charAt(0).toUpperCase() + hostel.bathroomType.slice(1) %>
+                                        Bathroom
+                                </span>
+                                <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="col-lg-8">
+                    <!-- Hostel Images Carousel -->
+                    <% if (hostel.photos && hostel.photos.length> 0) { %>
+                        <div class="detail-card">
+                            <h3 class="section-title">
+                                <i class="fas fa-images"></i>
+                                Hostel Photos
+                            </h3>
+
+                            <% if (hostel.photos.length===1) { %>
+                                <!-- Single Image Display -->
+                                <div class="single-image-container">
+                                    <img src="/images/<%= hostel.photos[0] %>" alt="<%= hostel.hostelName %>"
+                                        class="img-fluid rounded"
+                                        style="width: 100%; max-height: 400px; object-fit: cover;">
+                                </div>
+                                <% } else { %>
+                                    <!-- Multiple Images Carousel -->
+                                    <div id="hostelCarousel" class="carousel slide" data-bs-ride="carousel">
+                                        <div class="carousel-indicators">
+                                            <% hostel.photos.forEach((photo, index)=> { %>
+                                                <button type="button" data-bs-target="#hostelCarousel"
+                                                    data-bs-slide-to="<%= index %>"
+                                                    class="<%= index === 0 ? 'active' : '' %>"
+                                                    aria-current="<%= index === 0 ? 'true' : 'false' %>"
+                                                    aria-label="Slide <%= index + 1 %>"></button>
+                                                <% }); %>
+                                        </div>
+
+                                        <div class="carousel-inner">
+                                            <% hostel.photos.forEach((photo, index)=> { %>
+                                                <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                                                    <img src="/images/<%= photo %>" class="d-block w-100 rounded"
+                                                        alt="<%= hostel.hostelName %> - Photo <%= index + 1 %>"
+                                                        style="height: 400px; object-fit: cover;">
+                                                    <div class="carousel-caption d-none d-md-block">
+                                                        <p class="bg-dark bg-opacity-75 rounded p-2">Photo <%= index + 1
+                                                                %> of <%= hostel.photos.length %>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <% }); %>
+                                        </div>
+
+                                        <button class="carousel-control-prev" type="button"
+                                            data-bs-target="#hostelCarousel" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Previous</span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button"
+                                            data-bs-target="#hostelCarousel" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Next</span>
+                                        </button>
+                                    </div>
+                                    <% } %>
+                        </div>
+                        <% } else { %>
+                            <!-- Fallback: Use default hostel images or show placeholder -->
+                            <div class="detail-card">
+                                <h3 class="section-title">
+                                    <i class="fas fa-images"></i>
+                                    Hostel Photos
+                                </h3>
+
+                                <% // Fallback images based on hostel name or default images const
+                                    fallbackImages=[ '/images/hos1.jpg' , '/images/hos2.jpg' , '/images/hos3.jpg'
+                                    , '/images/hos4.jpg' , '/images/hos5.jpg' , '/images/hos6.jpg' ]; %>
+
+                                    <!-- Fallback Image Carousel -->
+                                    <div id="fallbackCarousel" class="carousel slide" data-bs-ride="carousel">
+                                        <div class="carousel-inner">
+                                            <% fallbackImages.forEach((image, index)=> { %>
+                                                <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                                                    <img src="<%= image %>" class="d-block w-100 rounded"
+                                                        alt="<%= hostel.hostelName %> - Sample Photo <%= index + 1 %>"
+                                                        style="height: 300px; object-fit: cover;"
+                                                        onerror="this.style.display='none';">
+                                                </div>
+                                                <% }); %>
+
+                                                    <!-- Default placeholder if no images load -->
+                                                    <div class="carousel-item" style="display: none;"
+                                                        id="placeholderItem">
+                                                        <div class="default-image-placeholder"
+                                                            style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); height: 300px; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                                                            <div class="text-center">
+                                                                <i class="fas fa-building fa-4x text-muted mb-3"></i>
+                                                                <h5 class="text-muted">Sample Hostel View</h5>
+                                                                <p class="text-muted">Contact owner for actual photos
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                        </div>
+
+                                        <button class="carousel-control-prev" type="button"
+                                            data-bs-target="#fallbackCarousel" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Previous</span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button"
+                                            data-bs-target="#fallbackCarousel" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Next</span>
+                                        </button>
+                                    </div>
+                            </div>
+                            <% } %>
+
+                                <!-- Basic Information -->
+                                <div class="detail-card">
+                                    <h3 class="section-title">
+                                        <i class="fas fa-info-circle"></i>
+                                        Basic Information
+                                    </h3>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <i class="fas fa-user"></i>
+                                            <div>
+                                                <strong>Owner/Manager:</strong><br>
+                                                <%= hostel.ownerName || 'Contact for details' %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-phone"></i>
+                                            <div>
+                                                <strong>Contact Number:</strong><br>
+                                                +91 <%= hostel.contactNumber %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <div>
+                                                <strong>Security Deposit:</strong><br>
+                                                ₹<%= hostel.securityDeposit?.toLocaleString() || 'Contact for details'
+                                                    %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-clock"></i>
+                                            <div>
+                                                <strong>Entry Timings:</strong><br>
+                                                <%= hostel.entryTiming || '6 AM - 11 PM' %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Room Types & Pricing -->
+                                <div class="detail-card">
+                                    <h3 class="section-title">
+                                        <i class="fas fa-bed"></i>
+                                        Room Types & Pricing
+                                    </h3>
+                                    <div class="row">
+                                        <% // Check for both old and new data structures let roomData=[]; if
+                                            (hostel.roomTypes) { // New structure with roomTypes object - show rooms
+                                            even if available is 0 if (hostel.roomTypes.single &&
+                                            hostel.roomTypes.single.rent> 0) {
+                                            roomData.push({type: 'Single Sharing', icon: 'fa-user', rent:
+                                            hostel.roomTypes.single.rent, available:
+                                            hostel.roomTypes.single.available});
+                                            }
+                                            if (hostel.roomTypes.double && hostel.roomTypes.double.rent > 0) {
+                                            roomData.push({type: '2 Sharing', icon: 'fa-users', rent:
+                                            hostel.roomTypes.double.rent, available:
+                                            hostel.roomTypes.double.available});
+                                            }
+                                            if (hostel.roomTypes.triple && hostel.roomTypes.triple.rent > 0) {
+                                            roomData.push({type: '3 Sharing', icon: 'fa-users', rent:
+                                            hostel.roomTypes.triple.rent, available:
+                                            hostel.roomTypes.triple.available});
+                                            }
+                                            if (hostel.roomTypes.dorm && hostel.roomTypes.dorm.rent > 0) {
+                                            roomData.push({type: '4+ Sharing (Dorm)', icon: 'fa-users', rent:
+                                            hostel.roomTypes.dorm.rent, available: hostel.roomTypes.dorm.available});
+                                            }
+                                            } else {
+                                            // Old structure with separate fields
+                                            if (hostel.singleRooms > 0) {
+                                            roomData.push({type: 'Single Sharing', icon: 'fa-user', rent:
+                                            hostel.singleRent, available: hostel.singleRooms});
+                                            }
+                                            if (hostel.doubleRooms > 0) {
+                                            roomData.push({type: '2 Sharing', icon: 'fa-users', rent: hostel.doubleRent,
+                                            available: hostel.doubleRooms});
+                                            }
+                                            if (hostel.tripleRooms > 0) {
+                                            roomData.push({type: '3 Sharing', icon: 'fa-users', rent: hostel.tripleRent,
+                                            available: hostel.tripleRooms});
+                                            }
+                                            if (hostel.dormRooms > 0) {
+                                            roomData.push({type: '4+ Sharing (Dorm)', icon: 'fa-users', rent:
+                                            hostel.dormRent, available: hostel.dormRooms});
+                                            }
+                                            }
+                                            %>
+
+                                            <% if (roomData.length===0) { %>
+                                                <div class="col-12 text-center py-4">
+                                                    <i class="fas fa-info-circle text-muted"
+                                                        style="font-size: 2rem;"></i>
+                                                    <h5 class="text-muted mt-2">Room information not available</h5>
+                                                    <p class="text-muted">Please contact the hostel directly for pricing
+                                                        details.</p>
+                                                </div>
+                                                <% } else { %>
+                                                    <% roomData.forEach(room=> { %>
+                                                        <div class="col-md-6 mb-3">
+                                                            <div class="price-card">
+                                                                <h5><i class="fas <%= room.icon %>"></i>
+                                                                    <%= room.type %>
+                                                                </h5>
+                                                                <div class="price-amount">₹<%=
+                                                                        room.rent?.toLocaleString() %>
+                                                                </div>
+                                                                <p class="mb-0">
+                                                                    <% if (room.available> 0) { %>
+                                                                        <%= room.available %> rooms available
+                                                                            <% } else { %>
+                                                                                <span class="text-danger">Currently
+                                                                                    full</span>
+                                                                                <% } %>
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <% }); %>
+                                                            <% } %>
+                                    </div>
+                                </div>
+
+                                <!-- Furniture & Amenities -->
+                                <div class="detail-card">
+                                    <h3 class="section-title">
+                                        <i class="fas fa-couch"></i>
+                                        Furniture & Amenities
+                                    </h3>
+
+                                    <% if (hostel.furniture && hostel.furniture.length> 0) { %>
+                                        <h5><i class="fas fa-couch"></i> Furniture Provided:</h5>
+                                        <div class="d-flex flex-wrap mb-4">
+                                            <% hostel.furniture.forEach(item=> { %>
+                                                <span class="amenity-item">
+                                                    <i class="fas fa-check"></i>
+                                                    <%= item.charAt(0).toUpperCase() + item.slice(1) %>
+                                                </span>
+                                                <% }); %>
+                                        </div>
+                                        <% } %>
+
+                                            <% if (hostel.amenities && hostel.amenities.length> 0) { %>
+                                                <h5><i class="fas fa-star"></i> Amenities & Facilities:</h5>
+                                                <div class="d-flex flex-wrap">
+                                                    <% hostel.amenities.forEach(amenity=> { %>
+                                                        <span class="amenity-item">
+                                                            <i class="fas fa-wifi"></i>
+                                                            <%= amenity.charAt(0).toUpperCase() +
+                                                                amenity.slice(1).replace('-', ' ' ) %>
+                                                        </span>
+                                                        <% }); %>
+                                                </div>
+                                                <% } %>
+                                </div>
+
+                                <!-- Food & Services -->
+                                <% // Support both old structure (individual fields) and new structure (nested objects)
+                                    const meals=(hostel.foodServices && hostel.foodServices.meals) || hostel.meals;
+                                    const foodType=(hostel.foodServices && hostel.foodServices.foodType) ||
+                                    hostel.foodType; const messTimings=(hostel.foodServices &&
+                                    hostel.foodServices.messTimings) || hostel.messTimings; %>
+                                    <% if (meals || foodType || messTimings) { %>
+                                        <div class="detail-card">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-utensils"></i>
+                                                Food & Services
+                                            </h3>
+                                            <div class="row">
+                                                <% if (meals && meals.length> 0) { %>
+                                                    <div class="col-md-6">
+                                                        <h5><i class="fas fa-plate-wheat"></i> Meals Provided:</h5>
+                                                        <div class="d-flex flex-wrap mb-3">
+                                                            <% meals.forEach(meal=> { %>
+                                                                <span class="amenity-item">
+                                                                    <i class="fas fa-utensils"></i>
+                                                                    <%= meal.charAt(0).toUpperCase() + meal.slice(1) %>
+                                                                </span>
+                                                                <% }); %>
+                                                        </div>
+                                                    </div>
+                                                    <% } %>
+
+                                                        <div class="col-md-6">
+                                                            <% if (foodType) { %>
+                                                                <div class="info-item mb-2">
+                                                                    <i class="fas fa-seedling"></i>
+                                                                    <div><strong>Food Type:</strong>
+                                                                        <%= foodType.charAt(0).toUpperCase() +
+                                                                            foodType.slice(1) %>
+                                                                    </div>
+                                                                </div>
+                                                                <% } %>
+
+                                                                    <% if (messTimings) { %>
+                                                                        <div class="info-item">
+                                                                            <i class="fas fa-clock"></i>
+                                                                            <div><strong>Mess Timings:</strong><br>
+                                                                                <%= messTimings %>
+                                                                            </div>
+                                                                        </div>
+                                                                        <% } %>
+                                                        </div>
+                                            </div>
+                                        </div>
+                                        <% } %>
+
+                                            <!-- Safety & Security -->
+                                            <% if (hostel.security && hostel.security.length> 0) { %>
+                                                <div class="detail-card">
+                                                    <h3 class="section-title">
+                                                        <i class="fas fa-shield-alt"></i>
+                                                        Safety & Security
+                                                    </h3>
+                                                    <div class="d-flex flex-wrap">
+                                                        <% hostel.security.forEach(feature=> { %>
+                                                            <span class="amenity-item">
+                                                                <i class="fas fa-shield-alt"></i>
+                                                                <%= feature.charAt(0).toUpperCase() +
+                                                                    feature.slice(1).replace('-', ' ' ) %>
+                                                            </span>
+                                                            <% }); %>
+                                                    </div>
+                                                </div>
+                                                <% } %>
+
+                                                    <!-- Rules & Policies -->
+                                                    <% // Support both old structure (individual fields) and new
+                                                        structure (nested objects) const prohibited=(hostel.policies &&
+                                                        hostel.policies.prohibited) || hostel.prohibited; const
+                                                        guestPolicy=(hostel.policies && hostel.policies.guestPolicy) ||
+                                                        hostel.guestPolicy; const specialRules=(hostel.policies &&
+                                                        hostel.policies.specialRules) || hostel.specialRules; const
+                                                        noticePeriod=(hostel.policies && hostel.policies.noticePeriod)
+                                                        || hostel.noticePeriod; const outsideFood=hostel.outsideFood; %>
+                                                        <% if (prohibited || guestPolicy || specialRules || noticePeriod
+                                                            || outsideFood) { %>
+                                                            <div class="detail-card">
+                                                                <h3 class="section-title">
+                                                                    <i class="fas fa-clipboard-list"></i>
+                                                                    Rules & Policies
+                                                                </h3>
+
+                                                                <% if (guestPolicy) { %>
+                                                                    <div class="info-item mb-2">
+                                                                        <i class="fas fa-user-friends"></i>
+                                                                        <div><strong>Guest Policy:</strong>
+                                                                            <%= guestPolicy.charAt(0).toUpperCase() +
+                                                                                guestPolicy.slice(1).replace('-', ' ' )
+                                                                                %>
+                                                                        </div>
+                                                                    </div>
+                                                                    <% } %>
+
+                                                                        <% if (noticePeriod) { %>
+                                                                            <div class="info-item mb-2">
+                                                                                <i class="fas fa-calendar"></i>
+                                                                                <div><strong>Notice Period:</strong>
+                                                                                    <%= noticePeriod %> days
+                                                                                </div>
+                                                                            </div>
+                                                                            <% } %>
+
+                                                                                <% if (outsideFood) { %>
+                                                                                    <div class="info-item mb-2">
+                                                                                        <i class="fas fa-utensils"></i>
+                                                                                        <div><strong>Outside
+                                                                                                Food:</strong>
+                                                                                            <%= outsideFood.charAt(0).toUpperCase()
+                                                                                                + outsideFood.slice(1)
+                                                                                                %>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <% } %>
+
+                                                                                        <% if (prohibited &&
+                                                                                            prohibited.length> 0) { %>
+                                                                                            <h5 class="mt-3"><i
+                                                                                                    class="fas fa-ban"></i>
+                                                                                                Prohibited Items:</h5>
+                                                                                            <div
+                                                                                                class="d-flex flex-wrap">
+                                                                                                <%
+                                                                                                    prohibited.forEach(item=>
+                                                                                                    { %>
+                                                                                                    <span
+                                                                                                        class="badge bg-danger m-1">
+                                                                                                        <i
+                                                                                                            class="fas fa-ban"></i>
+                                                                                                        <%= item.charAt(0).toUpperCase()
+                                                                                                            +
+                                                                                                            item.slice(1).replace('-', ' '
+                                                                                                            ) %>
+                                                                                                    </span>
+                                                                                                    <% }); %>
+                                                                                            </div>
+                                                                                            <% } %>
+
+                                                                                                <% if (specialRules) {
+                                                                                                    %>
+                                                                                                    <div
+                                                                                                        class="alert alert-info mt-3">
+                                                                                                        <h6><i
+                                                                                                                class="fas fa-info-circle"></i>
+                                                                                                            Additional
+                                                                                                            Rules:</h6>
+                                                                                                        <p class="mb-0">
+                                                                                                            <%= specialRules
+                                                                                                                %>
+                                                                                                        </p>
+                                                                                                    </div>
+                                                                                                    <% } %>
+                                                            </div>
+                                                            <% } %>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Contact Card -->
+                    <div class="contact-card mb-4">
+                        <h4><i class="fas fa-phone"></i> Contact Details</h4>
+                        <hr class="text-white">
+                        <p class="mb-2"><i class="fas fa-user"></i>
+                            <%= hostel.ownerName || 'Manager' %>
+                        </p>
+                        <p class="mb-3"><i class="fas fa-phone"></i> +91 <%= hostel.contactNumber %>
+                        </p>
+                        <a href="/inquiry/<%= hostel._id %>" class="btn btn-book btn-lg w-100">
+                            <i class="fas fa-phone-alt"></i> Contact Owner
+                        </a>
+                    </div>
+
+                    <!-- Payment Info -->
+                    <% if (hostel.paymentModes && hostel.paymentModes.length> 0) { %>
+                        <div class="detail-card">
+                            <h5 class="section-title">
+                                <i class="fas fa-credit-card"></i>
+                                Payment Options
+                            </h5>
+                            <div class="d-flex flex-wrap">
+                                <% hostel.paymentModes.forEach(mode=> { %>
+                                    <span class="amenity-item">
+                                        <i class="fas fa-money-bill"></i>
+                                        <%= mode.charAt(0).toUpperCase() + mode.slice(1).replace('-', ' ' ) %>
+                                    </span>
+                                    <% }); %>
+                            </div>
+
+                            <% if (hostel.paymentDueDate) { %>
+                                <div class="info-item mt-2">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <div><strong>Rent Due Date:</strong>
+                                        <%= hostel.paymentDueDate %> of every month
+                                    </div>
+                                </div>
+                                <% } %>
+                        </div>
+                        <% } %>
+
+                            <!-- Quick Info -->
+                            <div class="detail-card">
+                                <h5 class="section-title">
+                                    <i class="fas fa-info"></i>
+                                    Quick Info
+                                </h5>
+                                <div class="info-item mb-2">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <div><strong>Listed on:</strong>
+                                        <%= new Date(hostel.createdAt).toLocaleDateString() %>
+                                    </div>
+                                </div>
+                                <% if (hostel.laundryService) { %>
+                                    <div class="info-item mb-2">
+                                        <i class="fas fa-tshirt"></i>
+                                        <div><strong>Laundry:</strong>
+                                            <%= hostel.laundryService.charAt(0).toUpperCase() +
+                                                hostel.laundryService.slice(1).replace('-', ' ' ) %>
+                                        </div>
+                                    </div>
+                                    <% } %>
+                                        <% if (hostel.waterType) { %>
+                                            <div class="info-item">
+                                                <i class="fas fa-tint"></i>
+                                                <div><strong>Water:</strong>
+                                                    <%= hostel.waterType.charAt(0).toUpperCase() +
+                                                        hostel.waterType.slice(1).replace('-', ' ' ) %>
+                                                </div>
+                                            </div>
+                                            <% } %>
+                            </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Include Footer -->
+        <%- include('partials/footer') %>
+
+            <!-- Bootstrap JS -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<  / h t m l > 
+     
+     

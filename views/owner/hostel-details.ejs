@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= hostel.hostelName %> - Hostel Details
+    </title>
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-bg: #f8f9fa;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            background: lightcyan !important;
+            background-color: lightcyan !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 85px;
+        }
+
+        .hero-section {
+            background: var(--gradient-bg);
+            color: white;
+            padding: 2rem 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb-custom {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb-custom a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+        .breadcrumb-custom a:hover {
+            color: white;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .detail-card-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .detail-card-body {
+            padding: 2rem;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .photo-item {
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            color: #6c757d;
+        }
+
+        .room-pricing-table {
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .room-pricing-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+        }
+
+        .room-pricing-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .amenity-chip {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .analytics-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .analytics-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .analytics-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-custom {
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .recent-activity {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .modal-photo {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .photo-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 0.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Include Navbar -->
+    <%- include('../partials/navbar', { userType: 'owner' , username: username, userDetails: userDetails }) %>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="container">
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb-custom">
+                    <a href="/owner">Dashboard</a> /
+                    <a href="/myHostels">My Hostels</a> /
+                    <span>
+                        <%= hostel.hostelName %>
+                    </span>
+                </nav>
+
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1>
+                            <%= hostel.hostelName %>
+                        </h1>
+                        <p class="mb-2"><i class="fas fa-map-marker-alt"></i>
+                            <%= hostel.address %>
+                        </p>
+                        <p class="mb-0">
+                            <span class="status-badge status-<%= hostel.status || 'active' %>">
+                                <%= (hostel.status || 'active' ).charAt(0).toUpperCase() + (hostel.status || 'active'
+                                    ).slice(1) %>
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <div class="d-flex justify-content-md-end gap-2">
+                            <span class="badge bg-light text-dark p-2">
+                                <i class="fas fa-tag"></i>
+                                <%= hostel.hostelType ? hostel.hostelType.charAt(0).toUpperCase() +
+                                    hostel.hostelType.slice(1) : 'Mixed' %>
+                            </span>
+                            <span class="badge bg-light text-dark p-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <%= hostel.rating ? hostel.rating.average.toFixed(1) : '0.0' %>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Photo Gallery -->
+            <% if (hostel.photos && hostel.photos.length> 0) { %>
+                <div class="detail-card">
+                    <div class="detail-card-header">
+                        <i class="fas fa-images"></i> Photo Gallery (<%= hostel.photos.length %> photos)
+                    </div>
+                    <div class="detail-card-body">
+                        <div class="photo-gallery">
+                            <% hostel.photos.forEach((photo, index)=> { %>
+                                <div class="photo-item" data-bs-toggle="modal" data-bs-target="#photoModal"
+                                    data-photo="/images/<%= photo %>">
+                                    <img src="/images/<%= photo %>"
+                                        alt="<%= hostel.hostelName %> - Photo <%= index + 1 %>">
+                                </div>
+                                <% }); %>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-lg-8">
+                            <!-- Basic Information -->
+                            <div class="detail-card">
+                                <div class="detail-card-header">
+                                    <i class="fas fa-info-circle"></i> Basic Information
+                                </div>
+                                <div class="detail-card-body">
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <div class="info-label">Hostel Name</div>
+                                            <div class="info-value">
+                                                <%= hostel.hostelName %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <div class="info-label">Hostel Type</div>
+                                            <div class="info-value">
+                                                <%= hostel.hostelType ? hostel.hostelType.charAt(0).toUpperCase() +
+                                                    hostel.hostelType.slice(1) : 'Mixed' %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <div class="info-label">Owner/Manager</div>
+                                            <div class="info-value">
+                                                <%= hostel.ownerName || userDetails.fullName || username %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <div class="info-label">Contact Number</div>
+                                            <div class="info-value">+91 <%= hostel.contactNumber %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <div class="info-label">Security Deposit</div>
+                                            <div class="info-value">₹<%= hostel.securityDeposit || 0 %>
+                                            </div>
+                                        </div>
+                                        <div class="info-item">
+                                            <div class="info-label">Bathroom Type</div>
+                                            <div class="info-value">
+                                                <%= hostel.bathroomType ? hostel.bathroomType.charAt(0).toUpperCase() +
+                                                    hostel.bathroomType.slice(1) : 'Attached' %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Room Types & Pricing -->
+                            <div class="detail-card">
+                                <div class="detail-card-header">
+                                    <i class="fas fa-bed"></i> Room Types & Pricing
+                                </div>
+                                <div class="detail-card-body">
+                                    <div class="table-responsive">
+                                        <table class="table room-pricing-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Room Type</th>
+                                                    <th>Available Rooms</th>
+                                                    <th>Monthly Rent</th>
+                                                    <th>Occupied</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <% if (hostel.roomTypes) { %>
+                                                    <% Object.entries(hostel.roomTypes).forEach(([type, details])=> { %>
+                                                        <% if (details.available> 0 || details.rent > 0) { %>
+                                                            <tr>
+                                                                <td>
+                                                                    <%= type.charAt(0).toUpperCase() + type.slice(1) %>
+                                                                        Sharing
+                                                                </td>
+                                                                <td>
+                                                                    <%= details.available || 0 %>
+                                                                </td>
+                                                                <td>₹<%= details.rent || 0 %>
+                                                                </td>
+                                                                <td>
+                                                                    <%= details.occupied || 0 %>
+                                                                </td>
+                                                            </tr>
+                                                            <% } %>
+                                                                <% }); %>
+                                                                    <% } %>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Amenities & Facilities -->
+                            <% if (hostel.amenities && hostel.amenities.length> 0) { %>
+                                <div class="detail-card">
+                                    <div class="detail-card-header">
+                                        <i class="fas fa-wifi"></i> Amenities & Facilities
+                                    </div>
+                                    <div class="detail-card-body">
+                                        <% hostel.amenities.forEach(amenity=> { %>
+                                            <span class="amenity-chip">
+                                                <%= amenity.charAt(0).toUpperCase() + amenity.slice(1).replace('-', ' '
+                                                    ) %>
+                                            </span>
+                                            <% }); %>
+                                    </div>
+                                </div>
+                                <% } %>
+
+                                    <!-- Food & Services -->
+                                    <% if (hostel.foodServices) { %>
+                                        <div class="detail-card">
+                                            <div class="detail-card-header">
+                                                <i class="fas fa-utensils"></i> Food & Services
+                                            </div>
+                                            <div class="detail-card-body">
+                                                <div class="info-grid">
+                                                    <% if (hostel.foodServices.meals &&
+                                                        hostel.foodServices.meals.length> 0) { %>
+                                                        <div class="info-item">
+                                                            <div class="info-label">Meals Provided</div>
+                                                            <div class="info-value">
+                                                                <%= hostel.foodServices.meals.join(', ') %></div>
+                                    </div>
+                                <% } %>
+                                <div class="info-item">
+                                    <div class="info-label">Food Type</div>
+                                    <div class="info-value"><%= hostel.foodServices.foodType ? hostel.foodServices.foodType.charAt(0).toUpperCase() + hostel.foodServices.foodType.slice(1) : '
+                                                                    Not specified' %>
+                                                            </div>
+                                                        </div>
+                                                        <% if (hostel.foodServices.messTimings) { %>
+                                                            <div class="info-item">
+                                                                <div class="info-label">Mess Timings</div>
+                                                                <div class="info-value">
+                                                                    <%= hostel.foodServices.messTimings %>
+                                                                </div>
+                                                            </div>
+                                                            <% } %>
+                                                                <div class="info-item">
+                                                                    <div class="info-label">Laundry Service</div>
+                                                                    <div class="info-value">
+                                                                        <%= hostel.foodServices.laundryService ?
+                                                                            hostel.foodServices.laundryService.charAt(0).toUpperCase()
+                                                                            +
+                                                                            hostel.foodServices.laundryService.slice(1)
+                                                                            : 'Not specified' %>
+                                                                    </div>
+                                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <% } %>
+
+                                            <!-- Policies & Rules -->
+                                            <% if (hostel.policies) { %>
+                                                <div class="detail-card">
+                                                    <div class="detail-card-header">
+                                                        <i class="fas fa-clipboard-list"></i> Policies & Rules
+                                                    </div>
+                                                    <div class="detail-card-body">
+                                                        <div class="info-grid">
+                                                            <div class="info-item">
+                                                                <div class="info-label">Entry/Exit Timings</div>
+                                                                <div class="info-value">
+                                                                    <%= hostel.policies.entryTiming || '6 AM - 11 PM' %>
+                                                                </div>
+                                                            </div>
+                                                            <div class="info-item">
+                                                                <div class="info-label">Notice Period</div>
+                                                                <div class="info-value">
+                                                                    <%= hostel.policies.noticePeriod || 30 %> days
+                                                                </div>
+                                                            </div>
+                                                            <div class="info-item">
+                                                                <div class="info-label">Guest Policy</div>
+                                                                <div class="info-value">
+                                                                    <%= hostel.policies.guestPolicy ?
+                                                                        hostel.policies.guestPolicy.charAt(0).toUpperCase()
+                                                                        + hostel.policies.guestPolicy.slice(1)
+                                                                        : 'Allowed' %>
+                                                                </div>
+                                                            </div>
+                                                            <div class="info-item">
+                                                                <div class="info-label">Outside Food</div>
+                                                                <div class="info-value">
+                                                                    <%= hostel.policies.outsideFood ?
+                                                                        hostel.policies.outsideFood.charAt(0).toUpperCase()
+                                                                        + hostel.policies.outsideFood.slice(1)
+                                                                        : 'Allowed' %>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <% if (hostel.policies.specialRules) { %>
+                                                            <div class="mt-3">
+                                                                <div class="info-label">Additional Rules</div>
+                                                                <div class="info-value">
+                                                                    <%= hostel.policies.specialRules %>
+                                                                </div>
+                                                            </div>
+                                                            <% } %>
+                                                    </div>
+                                                </div>
+                                                <% } %>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="col-lg-4">
+                            <!-- Analytics Cards -->
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <div class="analytics-card">
+                                        <div class="analytics-number">
+                                            <%= hostel.analytics ? hostel.analytics.views : 0 %>
+                                        </div>
+                                        <div class="analytics-label">Total Views</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="analytics-card">
+                                        <div class="analytics-number">
+                                            <%= hostel.analytics ? hostel.analytics.inquiries : 0 %>
+                                        </div>
+                                        <div class="analytics-label">Inquiries</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="detail-card">
+                                <div class="detail-card-header">
+                                    <i class="fas fa-chart-bar"></i> Quick Stats
+                                </div>
+                                <div class="detail-card-body">
+                                    <div class="info-item mb-3">
+                                        <div class="info-label">Total Rooms</div>
+                                        <div class="info-value">
+                                            <%= hostel.totalRooms || 0 %>
+                                        </div>
+                                    </div>
+                                    <div class="info-item mb-3">
+                                        <div class="info-label">Price Range</div>
+                                        <div class="info-value">₹<%= hostel.priceRange ? hostel.priceRange.min : 0 %> -
+                                                ₹<%= hostel.priceRange ? hostel.priceRange.max : 0 %>
+                                        </div>
+                                    </div>
+                                    <div class="info-item mb-3">
+                                        <div class="info-label">Created On</div>
+                                        <div class="info-value">
+                                            <%= new Date(hostel.createdAt).toLocaleDateString('en-US', { year: 'numeric'
+                                                , month: 'long' , day: 'numeric' }) %>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Last Updated</div>
+                                        <div class="info-value">
+                                            <%= new Date(hostel.updatedAt).toLocaleDateString('en-US', { year: 'numeric'
+                                                , month: 'long' , day: 'numeric' }) %>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <% if (recentBookings && recentBookings.length> 0) { %>
+                                <div class="detail-card">
+                                    <div class="detail-card-header">
+                                        <i class="fas fa-history"></i> Recent Activity
+                                    </div>
+                                    <div class="detail-card-body p-0">
+                                        <div class="recent-activity">
+                                            <% recentBookings.forEach(booking=> { %>
+                                                <div class="activity-item">
+                                                    <div class="activity-icon">
+                                                        <i class="fas fa-user"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold">New Inquiry</div>
+                                                        <div class="small text-muted">
+                                                            <%= booking.customerName || 'Anonymous' %>
+                                                        </div>
+                                                        <div class="small text-muted">
+                                                            <%= new Date(booking.createdAt).toLocaleDateString() %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <% }); %>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% } %>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <a href="/myHostels" class="btn btn-secondary btn-custom">
+                            <i class="fas fa-arrow-left"></i> Back to My Hostels
+                        </a>
+                        <button class="btn btn-primary btn-custom" onclick="editHostel('<%= hostel._id %>')">
+                            <i class="fas fa-edit"></i> Edit Hostel
+                        </button>
+                        <button class="btn btn-success btn-custom"
+                            onclick="toggleStatus('<%= hostel._id %>', '<%= hostel.status %>')">
+                            <i class="fas fa-toggle-<%= hostel.status === 'active' ? 'off' : 'on' %>"></i>
+                            <%= hostel.status==='active' ? 'Deactivate' : 'Activate' %>
+                        </button>
+                        <button class="btn btn-danger btn-custom"
+                            onclick="deleteHostel('<%= hostel._id %>', '<%= hostel.hostelName %>')">
+                            <i class="fas fa-trash"></i> Delete Hostel
+                        </button>
+                    </div>
+        </div>
+
+        <!-- Photo Modal -->
+        <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Hostel Photo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img id="modalPhoto" class="modal-photo" src="" alt="Hostel Photo">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Include Footer -->
+        <%- include('../partials/footer') %>
+
+            <!-- Bootstrap JS -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+            <!-- Custom JavaScript -->
+            <script>
+                // Photo modal functionality
+                document.addEventListener('DOMContentLoaded', function () {
+                    const photoItems = document.querySelectorAll('.photo-item');
+                    const modalPhoto = document.getElementById('modalPhoto');
+
+                    photoItems.forEach(item => {
+                        item.addEventListener('click', function () {
+                            const photoSrc = this.dataset.photo;
+                            modalPhoto.src = photoSrc;
+                        });
+                    });
+                });
+
+                // Edit hostel function
+                function editHostel(hostelId) {
+                    window.location.href = `/addHostel?edit=${hostelId}`;
+                }
+
+                // Toggle status function
+                function toggleStatus(hostelId, currentStatus) {
+                    const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
+                    const action = newStatus === 'active' ? 'activate' : 'deactivate';
+
+                    if (confirm(`Are you sure you want to ${action} this hostel?`)) {
+                        fetch(`/toggleHostelStatus/${hostelId}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ status: newStatus })
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    location.reload();
+                                } else {
+                                    alert('Error updating status: ' + data.message);
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                alert('An error occurred while updating the status.');
+                            });
+                    }
+                }
+
+                // Delete hostel function
+                function deleteHostel(hostelId, hostelName) {
+                    if (confirm(`Are you sure you want to delete "${hostelName}"? This action cannot be undone.`)) {
+                        fetch(`/deleteHostel/${hostelId}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            }
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    window.location.href = '/myHostels';
+                                } else {
+                                    alert('Error deleting hostel: ' + data.message);
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                alert('An error occurred while deleting the hostel.');
+                            });
+                    }
+                }
+            </script>
+</body>
+
+</html>

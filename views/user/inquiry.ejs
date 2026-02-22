@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry Form - <%= hostel.hostelName %>
+    </title>
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+        }
+
+        body {
+            background: lightcyan !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 85px;
+        }
+
+        .inquiry-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 2rem auto;
+            max-width: 800px;
+            overflow: hidden;
+        }
+
+        .inquiry-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hostel-info-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .form-section {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 40px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-info {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .price-highlight {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--success-color);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <%- include('../partials/navbar') %>
+
+        <div class="container">
+            <div class="inquiry-container">
+                <!-- Header -->
+                <div class="inquiry-header">
+                    <h1><i class="fas fa-envelope"></i> Send Inquiry</h1>
+                    <p class="mb-0">Connect directly with the hostel owner</p>
+                </div>
+
+                <!-- Hostel Info -->
+                <div class="hostel-info-card">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4><i class="fas fa-building"></i>
+                                <%= hostel.hostelName %>
+                            </h4>
+                            <p class="mb-2"><i class="fas fa-map-marker-alt"></i>
+                                <%= hostel.address %>
+                            </p>
+                            <p class="mb-2"><i class="fas fa-home"></i>
+                                <%= hostel.hostelType ? hostel.hostelType.charAt(0).toUpperCase() +
+                                    hostel.hostelType.slice(1) : 'Mixed' %> Hostel
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <% if (hostel.priceRange) { %>
+                                <div class="price-highlight">
+                                    ₹<%= hostel.priceRange.min.toLocaleString() %> - ₹<%=
+                                            hostel.priceRange.max.toLocaleString() %>
+                                            <small class="d-block">per month</small>
+                                </div>
+                                <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inquiry Form -->
+                <div class="form-section">
+                    <h5><i class="fas fa-user"></i> Your Information</h5>
+                    <form id="inquiryForm" action="/submit-inquiry" method="POST">
+                        <input type="hidden" name="hostelId" value="<%= hostel._id %>">
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="userName">
+                                        <i class="fas fa-user"></i> Full Name *
+                                    </label>
+                                    <input type="text" class="form-control" id="userName" name="userName"
+                                        value="<%= user ? (user.name || user.username || '') : '' %>" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="userPhone">
+                                        <i class="fas fa-phone"></i> Phone Number *
+                                    </label>
+                                    <input type="tel" class="form-control" id="userPhone" name="userPhone"
+                                        value="<%= user ? (user.phone || '') : '' %>" required pattern="[0-9]{10}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="userEmail">
+                                        <i class="fas fa-envelope"></i> Email Address *
+                                    </label>
+                                    <input type="email" class="form-control" id="userEmail" name="userEmail"
+                                        value="<%= user ? (user.email || user.username || '') : '' %>" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="roomType">
+                                        <i class="fas fa-bed"></i> Preferred Room Type *
+                                    </label>
+                                    <select class="form-control" id="roomType" name="roomType" required>
+                                        <option value="">Select Room Type</option>
+                                        <% // Support both new structure (roomTypes) and old structure (individual
+                                            fields) const singleRoom=(hostel.roomTypes && hostel.roomTypes.single) ||
+                                            (hostel.singleRooms> 0 ? {rent: hostel.singleRent, available:
+                                            hostel.singleRooms} : null);
+                                            const doubleRoom = (hostel.roomTypes && hostel.roomTypes.double) ||
+                                            (hostel.doubleRooms > 0 ? {rent: hostel.doubleRent, available:
+                                            hostel.doubleRooms} : null);
+                                            const tripleRoom = (hostel.roomTypes && hostel.roomTypes.triple) ||
+                                            (hostel.tripleRooms > 0 ? {rent: hostel.tripleRent, available:
+                                            hostel.tripleRooms} : null);
+                                            const dormRoom = (hostel.roomTypes && hostel.roomTypes.dorm) ||
+                                            (hostel.dormRooms > 0 ? {rent: hostel.dormRent, available: hostel.dormRooms}
+                                            : null);
+                                            %>
+                                            <% if (singleRoom && singleRoom.rent> 0) { %>
+                                                <option value="single">Single Sharing - ₹<%=
+                                                        singleRoom.rent.toLocaleString() %>/month</option>
+                                                <% } %>
+                                                    <% if (doubleRoom && doubleRoom.rent> 0) { %>
+                                                        <option value="double">2 Sharing - ₹<%=
+                                                                doubleRoom.rent.toLocaleString() %>/month</option>
+                                                        <% } %>
+                                                            <% if (tripleRoom && tripleRoom.rent> 0) { %>
+                                                                <option value="triple">3 Sharing - ₹<%=
+                                                                        tripleRoom.rent.toLocaleString() %>/month
+                                                                </option>
+                                                                <% } %>
+                                                                    <% if (dormRoom && dormRoom.rent> 0) { %>
+                                                                        <option value="dorm">4+ Sharing (Dorm) - ₹<%=
+                                                                                dormRoom.rent.toLocaleString() %>/month
+                                                                        </option>
+                                                                        <% } %>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="moveInDate">
+                                        <i class="fas fa-calendar"></i> Preferred Move-in Date
+                                    </label>
+                                    <input type="date" class="form-control" id="moveInDate" name="moveInDate">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="duration">
+                                        <i class="fas fa-clock"></i> Expected Stay Duration
+                                    </label>
+                                    <select class="form-control" id="duration" name="duration">
+                                        <option value="">Select Duration</option>
+                                        <option value="1-3 months">1-3 months</option>
+                                        <option value="3-6 months">3-6 months</option>
+                                        <option value="6-12 months">6-12 months</option>
+                                        <option value="1+ years">1+ years</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">
+                                <i class="fas fa-comment"></i> Additional Message/Requirements
+                            </label>
+                            <textarea class="form-control" id="message" name="message" rows="4"
+                                placeholder="Any specific requirements, questions, or additional information..."></textarea>
+                        </div>
+
+                        <!-- Contact Info Alert -->
+                        <div class="contact-info">
+                            <h6><i class="fas fa-info-circle"></i> What happens next?</h6>
+                            <ul class="mb-0">
+                                <li>Your inquiry will be sent to the hostel owner</li>
+                                <li>You'll receive owner's contact details immediately</li>
+                                <li>The owner will contact you directly within 24 hours</li>
+                                <li>You can call the owner directly for immediate response</li>
+                            </ul>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-submit">
+                                <i class="fas fa-paper-plane"></i> Send Inquiry & Get Owner Contact
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <%- include('../partials/footer') %>
+
+            <!-- Bootstrap JS -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+            <script>
+                document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+                    // Basic validation
+                    const phone = document.getElementById('userPhone').value;
+                    if (phone && !phone.match(/^[0-9]{10}$/)) {
+                        e.preventDefault();
+                        alert('Please enter a valid 10-digit phone number');
+                        return;
+                    }
+
+                    // Show loading state
+                    const submitBtn = document.querySelector('.btn-submit');
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending Inquiry...';
+                    submitBtn.disabled = true;
+                });
+            </script>
+</body>
+
+</html>

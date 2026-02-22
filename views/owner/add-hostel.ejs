@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= isEditing ? 'Edit Hostel' : 'Add Your Hostel' %> - Complete Information
+    </title>
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c3e50;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        html,
+        body {
+            background: lightcyan !important;
+            background-color: lightcyan !important;
+        }
+
+        body {
+            background: lightcyan !important;
+            background-color: lightcyan !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 85px;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 2rem auto;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: var(--gradient-bg);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .form-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .section-card:hover::before {
+            width: 8px;
+        }
+
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .form-label i {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .form-check {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .form-check-label {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: var(--gradient-bg);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 3rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .pricing-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--secondary-color);
+            background: #f8f9fa;
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--success-color);
+            background: #d4edda;
+        }
+
+        .progress-tracker {
+            position: sticky;
+            top: 100px;
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .progress-step i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                margin: 1rem;
+                border-radius: 15px;
+            }
+
+            .form-header {
+                padding: 1.5rem;
+            }
+
+            .form-header h1 {
+                font-size: 2rem;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amenities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .required {
+            color: var(--accent-color);
+        }
+
+        .hint-text {
+            font-size: 0.875rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+
+        .input-group-text {
+            background: var(--light-bg);
+            border: 2px solid #e9ecef;
+            border-right: none;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: none;
+            border-radius: 10px;
+            color: var(--primary-color);
+        }
+
+        .is-invalid {
+            border-color: var(--accent-color) !important;
+            box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25) !important;
+        }
+
+        .is-valid {
+            border-color: var(--success-color) !important;
+            box-shadow: 0 0 0 0.2rem rgba(39, 174, 96, 0.25) !important;
+        }
+
+        .invalid-feedback {
+            display: block;
+            color: var(--accent-color);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .pricing-card:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 576px) {
+            .form-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .section-card {
+                padding: 1rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .amenities-grid {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Include Navbar -->
+    <%- include('../partials/navbar', { userType: 'owner' , username: username, userDetails: userDetails }) %>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Progress Tracker (Desktop) -->
+                <div class="col-lg-3 d-none d-lg-block">
+                    <div class="progress-tracker">
+                        <h5 class="mb-3"><i class="fas fa-list-check"></i> Form Progress</h5>
+                        <div class="progress-step active" id="step-basic">
+                            <i class="fas fa-home"></i> General Information
+                        </div>
+                        <div class="progress-step" id="step-rooms">
+                            <i class="fas fa-bed"></i> Rooms & Pricing
+                        </div>
+                        <div class="progress-step" id="step-food">
+                            <i class="fas fa-utensils"></i> Food & Services
+                        </div>
+                        <div class="progress-step" id="step-amenities">
+                            <i class="fas fa-wifi"></i> Facilities & Amenities
+                        </div>
+                        <div class="progress-step" id="step-safety">
+                            <i class="fas fa-shield-alt"></i> Safety & Security
+                        </div>
+                        <div class="progress-step" id="step-policies">
+                            <i class="fas fa-clipboard-list"></i> Rules & Policies
+                        </div>
+                        <div class="progress-step" id="step-payment">
+                            <i class="fas fa-credit-card"></i> Payment Details
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Form -->
+                <div class="col-lg-9">
+                    <div class="form-container">
+                        <!-- Header -->
+                        <div class="form-header">
+                            <h1><i class="fas fa-building"></i>
+                                <%= isEditing ? 'Edit Hostel' : 'Add Your Hostel' %>
+                            </h1>
+                            <p>Provide comprehensive details about your hostel to attract the right guests</p>
+                        </div>
+
+                        <!-- Alert -->
+                        <div class="p-4">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i>
+                                <strong>Important:</strong> Please fill all required fields marked with <span
+                                    class="required">*</span> to ensure your hostel listing is complete and attractive
+                                to potential guests.
+                            </div>
+                        </div>
+
+                        <!-- Form -->
+                        <form id="hostelForm" action="/submit_hostel_info" method="POST" enctype="multipart/form-data">
+                            <!-- Hidden field for edit mode -->
+                            <% if (isEditing && hostel) { %>
+                                <input type="hidden" id="hostelId" name="hostelId" value="<%= hostel._id %>">
+                                <input type="hidden" id="isEditing" name="isEditing" value="true">
+                                <% } %>
+                                    <div class="p-4">
+
+                                        <!-- 1. General Hostel Information -->
+                                        <div class="section-card" data-section="basic">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-home"></i>
+                                                General Hostel Information
+                                            </h3>
+
+                                            <div class="row">
+                                                <div class="col-md-8">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="hostelName">
+                                                            <i class="fas fa-building"></i>
+                                                            Hostel Name <span class="required">*</span>
+                                                        </label>
+                                                        <input type="text" class="form-control" id="hostelName"
+                                                            name="hostelName" required
+                                                            placeholder="Enter your hostel name"
+                                                            value="<%= hostel ? hostel.hostelName || '' : '' %>">
+                                                        <div class="hint-text">This will be the main name displayed to
+                                                            guests
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="hostelType">
+                                                            <i class="fas fa-tags"></i>
+                                                            Hostel Type
+                                                        </label>
+                                                        <select class="form-select" id="hostelType" name="hostelType">
+                                                            <option value="mixed">Mixed (Boys & Girls)</option>
+                                                            <option value="boys">Boys Only</option>
+                                                            <option value="girls">Girls Only</option>
+                                                            <option value="family">Family Hostel</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="address">
+                                                    <i class="fas fa-map-marker-alt"></i>
+                                                    Complete Address <span class="required">*</span>
+                                                </label>
+                                                <textarea class="form-control" id="address" name="address" rows="3"
+                                                    required
+                                                    placeholder="Enter complete address with landmarks"><%= hostel ? hostel.address || '' : '' %></textarea>
+                                                <div class="hint-text">Include nearby landmarks, metro stations, or
+                                                    colleges for
+                                                    better visibility</div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="contactNumber">
+                                                            <i class="fas fa-phone"></i>
+                                                            Contact Number <span class="required">*</span>
+                                                        </label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text">+91</span>
+                                                            <input type="tel" class="form-control" id="contactNumber"
+                                                                name="contactNumber" required
+                                                                placeholder="Enter 10-digit mobile number"
+                                                                pattern="[0-9]{10}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="ownerName">
+                                                            <i class="fas fa-user"></i>
+                                                            Owner/Manager Name
+                                                        </label>
+                                                        <input type="text" class="form-control" id="ownerName"
+                                                            name="ownerName" placeholder="Enter owner or manager name"
+                                                            value="<%= hostel ? hostel.ownerName || '' : '' %>">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="photos">
+                                                    <i class="fas fa-camera"></i>
+                                                    Hostel Photos <span class="required">*</span>
+                                                </label>
+                                                <div class="file-upload-area"
+                                                    onclick="document.getElementById('photos').click()">
+                                                    <i class="fas fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
+                                                    <p class="mb-1">Click to upload or drag and drop photos</p>
+                                                    <small class="text-muted">Upload multiple images (rooms, dining
+                                                        area, common
+                                                        areas, exterior)</small>
+                                                </div>
+                                                <input type="file" id="photos" name="photos" multiple accept="image/*"
+                                                    class="d-none" required>
+                                                <div class="hint-text">Upload high-quality photos of rooms, common
+                                                    areas, dining
+                                                    hall, and exterior view</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 2. Rooms & Pricing -->
+                                        <div class="section-card" data-section="rooms">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-bed"></i>
+                                                Rooms & Pricing Details
+                                            </h3>
+
+                                            <div class="pricing-grid" id="roomTypesContainer">
+                                                <!-- Single Sharing -->
+                                                <div class="pricing-card">
+                                                    <h5><i class="fas fa-user"></i> Single Sharing</h5>
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <label class="form-label">Available Rooms</label>
+                                                            <input type="number" class="form-control" name="singleRooms"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <label class="form-label">Monthly Rent (₹)</label>
+                                                            <input type="number" class="form-control" name="singleRent"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 2 Sharing -->
+                                                <div class="pricing-card">
+                                                    <h5><i class="fas fa-users"></i> 2 Sharing</h5>
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <label class="form-label">Available Rooms</label>
+                                                            <input type="number" class="form-control" name="doubleRooms"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <label class="form-label">Monthly Rent (₹)</label>
+                                                            <input type="number" class="form-control" name="doubleRent"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 3 Sharing -->
+                                                <div class="pricing-card">
+                                                    <h5><i class="fas fa-users"></i> 3 Sharing</h5>
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <label class="form-label">Available Rooms</label>
+                                                            <input type="number" class="form-control" name="tripleRooms"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <label class="form-label">Monthly Rent (₹)</label>
+                                                            <input type="number" class="form-control" name="tripleRent"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 4+ Sharing -->
+                                                <div class="pricing-card">
+                                                    <h5><i class="fas fa-users"></i> 4+ Sharing</h5>
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <label class="form-label">Available Rooms</label>
+                                                            <input type="number" class="form-control" name="dormRooms"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <label class="form-label">Monthly Rent (₹)</label>
+                                                            <input type="number" class="form-control" name="dormRent"
+                                                                min="0" placeholder="0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mt-3">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="securityDeposit">
+                                                            <i class="fas fa-shield-alt"></i>
+                                                            Security Deposit (₹) <span class="required">*</span>
+                                                        </label>
+                                                        <input type="number" class="form-control" id="securityDeposit"
+                                                            name="securityDeposit" required
+                                                            placeholder="Enter security deposit amount">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="bathroomType">
+                                                            <i class="fas fa-bath"></i>
+                                                            Bathroom Type
+                                                        </label>
+                                                        <select class="form-select" id="bathroomType"
+                                                            name="bathroomType">
+                                                            <option value="attached">Attached Bathroom</option>
+                                                            <option value="common">Common Bathroom</option>
+                                                            <option value="mixed">Both Available</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label">
+                                                    <i class="fas fa-couch"></i>
+                                                    Furniture Provided (Select all that apply)
+                                                </label>
+                                                <div class="amenities-grid">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="bed"
+                                                            name="furniture" value="bed">
+                                                        <label class="form-check-label" for="bed">Bed</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="mattress"
+                                                            name="furniture" value="mattress">
+                                                        <label class="form-check-label" for="mattress">Mattress</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="cupboard"
+                                                            name="furniture" value="cupboard">
+                                                        <label class="form-check-label" for="cupboard">Cupboard</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="table"
+                                                            name="furniture" value="table">
+                                                        <label class="form-check-label" for="table">Study Table</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="chair"
+                                                            name="furniture" value="chair">
+                                                        <label class="form-check-label" for="chair">Chair</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="fan"
+                                                            name="furniture" value="fan">
+                                                        <label class="form-check-label" for="fan">Fan</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 3. Food & Services -->
+                                        <div class="section-card" data-section="food">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-utensils"></i>
+                                                Food & Services
+                                            </h3>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">
+                                                            <i class="fas fa-plate-wheat"></i>
+                                                            Meals Provided (Select all that apply)
+                                                        </label>
+                                                        <div class="amenities-grid">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="breakfast" name="meals" value="breakfast">
+                                                                <label class="form-check-label"
+                                                                    for="breakfast">Breakfast</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="lunch" name="meals" value="lunch">
+                                                                <label class="form-check-label"
+                                                                    for="lunch">Lunch</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="dinner" name="meals" value="dinner">
+                                                                <label class="form-check-label"
+                                                                    for="dinner">Dinner</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="snacks" name="meals" value="snacks">
+                                                                <label class="form-check-label" for="snacks">Evening
+                                                                    Snacks</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="foodType">
+                                                            <i class="fas fa-seedling"></i>
+                                                            Food Type
+                                                        </label>
+                                                        <select class="form-select" id="foodType" name="foodType">
+                                                            <option value="veg">Vegetarian Only</option>
+                                                            <option value="non-veg">Non-Vegetarian Available</option>
+                                                            <option value="both">Both Veg & Non-Veg</option>
+                                                            <option value="no-food">No Food Service</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="messTimings">
+                                                            <i class="fas fa-clock"></i>
+                                                            Mess Timings
+                                                        </label>
+                                                        <textarea class="form-control" id="messTimings"
+                                                            name="messTimings" rows="3"
+                                                            placeholder="e.g., Breakfast: 7-9 AM, Lunch: 12-2 PM, Dinner: 7-9 PM"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="laundryService">
+                                                            <i class="fas fa-tshirt"></i>
+                                                            Laundry Service
+                                                        </label>
+                                                        <select class="form-select" id="laundryService"
+                                                            name="laundryService">
+                                                            <option value="free">Free Laundry Service</option>
+                                                            <option value="paid">Paid Laundry Service</option>
+                                                            <option value="self">Self-Service Only</option>
+                                                            <option value="none">No Laundry Service</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="waterType">
+                                                            <i class="fas fa-tint"></i>
+                                                            Drinking Water Type
+                                                        </label>
+                                                        <select class="form-select" id="waterType" name="waterType">
+                                                            <option value="ro">RO Purified Water</option>
+                                                            <option value="filtered">Filtered Water</option>
+                                                            <option value="mineral">Mineral Water Bottles</option>
+                                                            <option value="tap">Tap Water</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="cleaningFrequency">
+                                                            <i class="fas fa-broom"></i>
+                                                            Room Cleaning Frequency
+                                                        </label>
+                                                        <select class="form-select" id="cleaningFrequency"
+                                                            name="cleaningFrequency">
+                                                            <option value="daily">Daily Cleaning</option>
+                                                            <option value="alternate">Alternate Days</option>
+                                                            <option value="weekly">Weekly Cleaning</option>
+                                                            <option value="monthly">Monthly Cleaning</option>
+                                                            <option value="self">Self-Cleaning</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 4. Facilities & Amenities -->
+                                        <div class="section-card" data-section="amenities">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-wifi"></i>
+                                                Facilities & Amenities
+                                            </h3>
+
+                                            <div class="amenities-grid">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="wifi"
+                                                        name="amenities" value="wifi">
+                                                    <label class="form-check-label" for="wifi">
+                                                        <i class="fas fa-wifi"></i> Wi-Fi Internet
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="ac"
+                                                        name="amenities" value="ac">
+                                                    <label class="form-check-label" for="ac">
+                                                        <i class="fas fa-snowflake"></i> Air Conditioning
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="powerBackup"
+                                                        name="amenities" value="power-backup">
+                                                    <label class="form-check-label" for="powerBackup">
+                                                        <i class="fas fa-battery-full"></i> Power Backup
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="tv"
+                                                        name="amenities" value="tv">
+                                                    <label class="form-check-label" for="tv">
+                                                        <i class="fas fa-tv"></i> Television / Common Area
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="hotWater"
+                                                        name="amenities" value="hot-water">
+                                                    <label class="form-check-label" for="hotWater">
+                                                        <i class="fas fa-thermometer-half"></i> Hot Water (Geyser)
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="bikeParking"
+                                                        name="amenities" value="bike-parking">
+                                                    <label class="form-check-label" for="bikeParking">
+                                                        <i class="fas fa-motorcycle"></i> 2-Wheeler Parking
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="carParking"
+                                                        name="amenities" value="car-parking">
+                                                    <label class="form-check-label" for="carParking">
+                                                        <i class="fas fa-car"></i> 4-Wheeler Parking
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="gym"
+                                                        name="amenities" value="gym">
+                                                    <label class="form-check-label" for="gym">
+                                                        <i class="fas fa-dumbbell"></i> Gym / Fitness Center
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="studyRoom"
+                                                        name="amenities" value="study-room">
+                                                    <label class="form-check-label" for="studyRoom">
+                                                        <i class="fas fa-book"></i> Study Room
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="commonArea"
+                                                        name="amenities" value="common-area">
+                                                    <label class="form-check-label" for="commonArea">
+                                                        <i class="fas fa-users"></i> Recreation / Common Area
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="elevator"
+                                                        name="amenities" value="elevator">
+                                                    <label class="form-check-label" for="elevator">
+                                                        <i class="fas fa-arrows-alt-v"></i> Elevator / Lift
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="games"
+                                                        name="amenities" value="games">
+                                                    <label class="form-check-label" for="games">
+                                                        <i class="fas fa-gamepad"></i> Indoor Games
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 5. Safety & Security -->
+                                        <div class="section-card" data-section="safety">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-shield-alt"></i>
+                                                Safety & Security
+                                            </h3>
+
+                                            <div class="amenities-grid">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="cctv"
+                                                        name="security" value="cctv">
+                                                    <label class="form-check-label" for="cctv">
+                                                        <i class="fas fa-video"></i> CCTV Surveillance
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="securityGuard"
+                                                        name="security" value="security-guard">
+                                                    <label class="form-check-label" for="securityGuard">
+                                                        <i class="fas fa-user-shield"></i> Security Guard
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="warden24x7"
+                                                        name="security" value="warden-24x7">
+                                                    <label class="form-check-label" for="warden24x7">
+                                                        <i class="fas fa-clock"></i> 24/7 Warden Available
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="biometric"
+                                                        name="security" value="biometric">
+                                                    <label class="form-check-label" for="biometric">
+                                                        <i class="fas fa-fingerprint"></i> Biometric Entry System
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox"
+                                                        id="fireExtinguisher" name="security" value="fire-safety">
+                                                    <label class="form-check-label" for="fireExtinguisher">
+                                                        <i class="fas fa-fire-extinguisher"></i> Fire Safety Equipment
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="emergencyExit"
+                                                        name="security" value="emergency-exit">
+                                                    <label class="form-check-label" for="emergencyExit">
+                                                        <i class="fas fa-door-open"></i> Emergency Exit
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="firstAid"
+                                                        name="security" value="first-aid">
+                                                    <label class="form-check-label" for="firstAid">
+                                                        <i class="fas fa-first-aid"></i> First Aid Kit
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="lockers"
+                                                        name="security" value="lockers">
+                                                    <label class="form-check-label" for="lockers">
+                                                        <i class="fas fa-lock"></i> Personal Lockers
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 6. Hostel Rules & Policies -->
+                                        <div class="section-card" data-section="policies">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-clipboard-list"></i>
+                                                Hostel Rules & Policies
+                                            </h3>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="entryTiming">
+                                                            <i class="fas fa-clock"></i>
+                                                            Entry & Exit Timings
+                                                        </label>
+                                                        <input type="text" class="form-control" id="entryTiming"
+                                                            name="entryTiming" placeholder="e.g., 6 AM - 11 PM"
+                                                            value="6 AM - 11 PM">
+                                                        <div class="hint-text">Specify the allowed entry and exit hours
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="noticePeriod">
+                                                            <i class="fas fa-calendar"></i>
+                                                            Notice Period (Days)
+                                                        </label>
+                                                        <input type="number" class="form-control" id="noticePeriod"
+                                                            name="noticePeriod" placeholder="30" min="1" max="90"
+                                                            value="30">
+                                                        <div class="hint-text">Days of notice required before leaving
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="guestPolicy">
+                                                            <i class="fas fa-user-friends"></i>
+                                                            Guest/Friends Stay Policy
+                                                        </label>
+                                                        <select class="form-select" id="guestPolicy" name="guestPolicy">
+                                                            <option value="allowed">Guests Allowed (with permission)
+                                                            </option>
+                                                            <option value="limited">Limited Guest Hours Only</option>
+                                                            <option value="not-allowed">No Guests Allowed</option>
+                                                            <option value="family-only">Family Members Only</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="outsideFood">
+                                                            <i class="fas fa-hamburger"></i>
+                                                            Outside Food Policy
+                                                        </label>
+                                                        <select class="form-select" id="outsideFood" name="outsideFood">
+                                                            <option value="allowed">Outside Food Allowed</option>
+                                                            <option value="limited">Limited to Room Only</option>
+                                                            <option value="not-allowed">Outside Food Not Allowed
+                                                            </option>
+                                                            <option value="common-area-only">Common Area Only</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label">
+                                                    <i class="fas fa-ban"></i>
+                                                    Prohibited Items (Select all that apply)
+                                                </label>
+                                                <div class="amenities-grid">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="alcohol"
+                                                            name="prohibited" value="alcohol">
+                                                        <label class="form-check-label" for="alcohol">Alcohol</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="smoking"
+                                                            name="prohibited" value="smoking">
+                                                        <label class="form-check-label"
+                                                            for="smoking">Smoking/Cigarettes</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="pets"
+                                                            name="prohibited" value="pets">
+                                                        <label class="form-check-label" for="pets">Pets</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="loudMusic"
+                                                            name="prohibited" value="loud-music">
+                                                        <label class="form-check-label" for="loudMusic">Loud
+                                                            Music</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="parties"
+                                                            name="prohibited" value="parties">
+                                                        <label class="form-check-label"
+                                                            for="parties">Parties/Celebrations</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="gambling"
+                                                            name="prohibited" value="gambling">
+                                                        <label class="form-check-label" for="gambling">Gambling</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="specialRules">
+                                                    <i class="fas fa-list"></i>
+                                                    Additional Rules & Guidelines
+                                                </label>
+                                                <textarea class="form-control" id="specialRules" name="specialRules"
+                                                    rows="4"
+                                                    placeholder="Enter any additional rules, guidelines, or important information for residents..."></textarea>
+                                                <div class="hint-text">Include any specific rules, dress codes, study
+                                                    hours,
+                                                    etc.</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 7. Payment Details -->
+                                        <div class="section-card" data-section="payment">
+                                            <h3 class="section-title">
+                                                <i class="fas fa-credit-card"></i>
+                                                Payment Details
+                                            </h3>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">
+                                                            <i class="fas fa-money-bill"></i>
+                                                            Payment Modes Accepted (Select all that apply)
+                                                        </label>
+                                                        <div class="amenities-grid">
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="cash" name="paymentModes" value="cash" checked>
+                                                                <label class="form-check-label" for="cash">Cash</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="upi"
+                                                                    name="paymentModes" value="upi">
+                                                                <label class="form-check-label" for="upi">UPI (PhonePe,
+                                                                    GPay,
+                                                                    etc.)</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="bankTransfer" name="paymentModes"
+                                                                    value="bank-transfer">
+                                                                <label class="form-check-label" for="bankTransfer">Bank
+                                                                    Transfer</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="cheque" name="paymentModes" value="cheque">
+                                                                <label class="form-check-label"
+                                                                    for="cheque">Cheque</label>
+                                                            </div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    id="card" name="paymentModes" value="card">
+                                                                <label class="form-check-label" for="card">Debit/Credit
+                                                                    Card</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="paymentDueDate">
+                                                            <i class="fas fa-calendar-day"></i>
+                                                            Rent Due Date (Day of Month)
+                                                        </label>
+                                                        <input type="number" class="form-control" id="paymentDueDate"
+                                                            name="paymentDueDate" min="1" max="31" value="1"
+                                                            placeholder="1-31">
+                                                        <div class="hint-text">Which day of the month is rent due?</div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="lateFee">
+                                                            <i class="fas fa-exclamation-triangle"></i>
+                                                            Late Payment Charges (₹ per day)
+                                                        </label>
+                                                        <input type="number" class="form-control" id="lateFee"
+                                                            name="lateFee" min="0" placeholder="0" value="0">
+                                                        <div class="hint-text">Leave 0 if no late payment charges</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Submit Button -->
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="fas fa-save"></i>
+                                                Add Hostel to Listing
+                                            </button>
+                                            <div class="hint-text mt-2">Please review all information before submitting
+                                            </div>
+                                        </div>
+
+                                    </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Include Footer -->
+        <%- include('../partials/footer') %>
+
+            <!-- Bootstrap JS -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+            <!-- Custom JavaScript -->
+            <script>
+                // Form Progress Tracking and Enhanced Validation
+                document.addEventListener('DOMContentLoaded', function () {
+                    const sections = document.querySelectorAll('.section-card');
+                    const progressSteps = document.querySelectorAll('.progress-step');
+                    const form = document.getElementById('hostelForm');
+
+                    // Intersection Observer for progress tracking
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                const sectionName = entry.target.dataset.section;
+                                updateProgress(sectionName);
+                            }
+                        });
+                    }, { threshold: 0.3 });
+
+                    sections.forEach(section => observer.observe(section));
+
+                    function updateProgress(activeSection) {
+                        progressSteps.forEach(step => {
+                            step.classList.remove('active');
+                            if (step.id === `step-${activeSection}`) {
+                                step.classList.add('active');
+                            }
+                        });
+                    }
+
+                    // Enhanced File Upload with Drag & Drop
+                    const fileUploadArea = document.querySelector('.file-upload-area');
+                    const fileInput = document.getElementById('photos');
+
+                    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                        fileUploadArea.addEventListener(eventName, preventDefaults, false);
+                    });
+
+                    function preventDefaults(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+
+                    ['dragenter', 'dragover'].forEach(eventName => {
+                        fileUploadArea.addEventListener(eventName, () => {
+                            fileUploadArea.classList.add('dragover');
+                        }, false);
+                    });
+
+                    ['dragleave', 'drop'].forEach(eventName => {
+                        fileUploadArea.addEventListener(eventName, () => {
+                            fileUploadArea.classList.remove('dragover');
+                        }, false);
+                    });
+
+                    fileUploadArea.addEventListener('drop', (e) => {
+                        const files = e.dataTransfer.files;
+                        handleFileSelection(files);
+                    });
+
+                    fileInput.addEventListener('change', (e) => {
+                        handleFileSelection(e.target.files);
+                    });
+
+                    function handleFileSelection(files) {
+                        // Validate file types and sizes
+                        const validFiles = [];
+                        const maxSize = 5 * 1024 * 1024; // 5MB
+                        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+                        Array.from(files).forEach(file => {
+                            if (!allowedTypes.includes(file.type)) {
+                                alert(`Invalid file type: ${file.name}. Please upload only JPEG, PNG, or WebP images.`);
+                                return;
+                            }
+                            if (file.size > maxSize) {
+                                alert(`File too large: ${file.name}. Please upload images smaller than 5MB.`);
+                                return;
+                            }
+                            validFiles.push(file);
+                        });
+
+                        if (validFiles.length > 0) {
+                            updateFileUploadDisplay(validFiles);
+                        }
+                    }
+
+                    function updateFileUploadDisplay(files) {
+                        const fileNames = Array.from(files).map(file => file.name).join(', ');
+                        fileUploadArea.innerHTML = `
+                            <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                            <p class="mb-1">${files.length} file(s) selected</p>
+                            <small class="text-muted">${fileNames.length > 100 ? fileNames.substring(0, 100) + '...' : fileNames}</small>
+                            <p class="mt-2"><small class="text-info">Click to select different files</small></p>
+                        `;
+                    }
+
+                    // Enhanced Form Validation & Submission
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+
+                        if (validateForm()) {
+                            submitForm();
+                        }
+                    });
+
+                    function validateForm() {
+                        let isValid = true;
+                        const errors = [];
+
+                        // Clear previous validation states
+                        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+
+                        // Basic Information Validation
+                        const hostelName = form.querySelector('#hostelName').value.trim();
+                        const address = form.querySelector('#address').value.trim();
+                        const contactNumber = form.querySelector('#contactNumber').value.trim();
+                        const securityDeposit = form.querySelector('#securityDeposit').value.trim();
+
+                        if (!hostelName) {
+                            markFieldInvalid('hostelName', 'Hostel name is required');
+                            errors.push('Hostel name is required');
+                            isValid = false;
+                        }
+
+                        if (!address) {
+                            markFieldInvalid('address', 'Address is required');
+                            errors.push('Complete address is required');
+                            isValid = false;
+                        }
+
+                        if (!contactNumber || !/^[0-9]{10}$/.test(contactNumber)) {
+                            markFieldInvalid('contactNumber', 'Valid 10-digit contact number is required');
+                            errors.push('Valid 10-digit contact number is required');
+                            isValid = false;
+                        }
+
+                        if (!securityDeposit || parseInt(securityDeposit) <= 0) {
+                            markFieldInvalid('securityDeposit', 'Security deposit is required');
+                            errors.push('Security deposit amount is required');
+                            isValid = false;
+                        }
+
+                        // Room Validation
+                        const roomInputs = {
+                            single: { rooms: form.querySelector('input[name="singleRooms"]'), rent: form.querySelector('input[name="singleRent"]') },
+                            double: { rooms: form.querySelector('input[name="doubleRooms"]'), rent: form.querySelector('input[name="doubleRent"]') },
+                            triple: { rooms: form.querySelector('input[name="tripleRooms"]'), rent: form.querySelector('input[name="tripleRent"]') },
+                            dorm: { rooms: form.querySelector('input[name="dormRooms"]'), rent: form.querySelector('input[name="dormRent"]') }
+                        };
+
+                        let totalRooms = 0;
+                        let hasValidRoomType = false;
+
+                        Object.entries(roomInputs).forEach(([type, inputs]) => {
+                            const roomCount = parseInt(inputs.rooms.value) || 0;
+                            const roomRent = parseInt(inputs.rent.value) || 0;
+
+                            totalRooms += roomCount;
+
+                            if (roomCount > 0) {
+                                hasValidRoomType = true;
+                                if (roomRent <= 0) {
+                                    markFieldInvalid(inputs.rent, `Rent for ${type} sharing rooms is required`);
+                                    errors.push(`Please enter rent amount for ${type} sharing rooms`);
+                                    isValid = false;
+                                }
+                            }
+                        });
+
+                        if (!hasValidRoomType || totalRooms === 0) {
+                            errors.push('Please provide at least one room type with available rooms and rent');
+                            isValid = false;
+                        }
+
+                        // Photo Validation
+                        if (!fileInput.files || fileInput.files.length === 0) {
+                            errors.push('Please upload at least one photo of your hostel');
+                            isValid = false;
+                        }
+
+                        // Payment Validation
+                        const paymentModes = form.querySelectorAll('input[name="paymentModes"]:checked');
+                        if (paymentModes.length === 0) {
+                            errors.push('Please select at least one payment mode');
+                            isValid = false;
+                        }
+
+                        // Display validation errors
+                        if (!isValid) {
+                            showValidationErrors(errors);
+                            scrollToFirstError();
+                        }
+
+                        return isValid;
+                    }
+
+                    function markFieldInvalid(fieldIdentifier, message) {
+                        const field = typeof fieldIdentifier === 'string' ?
+                            form.querySelector(`#${fieldIdentifier}`) : fieldIdentifier;
+
+                        if (field) {
+                            field.classList.add('is-invalid');
+
+                            // Add error message if not exists
+                            const existingError = field.parentNode.querySelector('.invalid-feedback');
+                            if (!existingError) {
+                                const errorDiv = document.createElement('div');
+                                errorDiv.className = 'invalid-feedback';
+                                errorDiv.textContent = message;
+                                field.parentNode.appendChild(errorDiv);
+                            }
+                        }
+                    }
+
+                    function showValidationErrors(errors) {
+                        const errorHtml = errors.map(error => `<li>${error}</li>`).join('');
+                        const alertHtml = `
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <strong>Please correct the following errors:</strong>
+                                <ul class="mb-0 mt-2">${errorHtml}</ul>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        `;
+
+                        // Remove existing error alerts
+                        form.querySelectorAll('.alert-danger').forEach(alert => alert.remove());
+
+                        // Add new error alert at the top of the form
+                        form.insertAdjacentHTML('afterbegin', alertHtml);
+                    }
+
+                    function scrollToFirstError() {
+                        const firstError = form.querySelector('.is-invalid');
+                        if (firstError) {
+                            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            firstError.focus();
+                        }
+                    }
+
+                    function submitForm() {
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        const originalText = submitBtn.innerHTML;
+
+                        // Show loading state
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding Your Hostel...';
+                        submitBtn.disabled = true;
+
+                        // Create FormData for file upload
+                        const formData = new FormData(form);
+
+                        // Check if we're editing or creating new hostel
+                        const isEditing = form.querySelector('#isEditing')?.value === 'true';
+                        const hostelId = form.querySelector('#hostelId')?.value;
+
+                        const url = isEditing ? `/updateHostel/${hostelId}` : '/submit_hostel_info';
+                        const method = isEditing ? 'PUT' : 'POST';
+
+                        // Submit form via fetch for better error handling
+                        fetch(url, {
+                            method: method,
+                            body: formData
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    showSuccessMessage(data);
+                                    // Redirect to owner dashboard after 3 seconds
+                                    setTimeout(() => {
+                                        window.location.href = '/owner';
+                                    }, 2000);
+                                } else {
+                                    throw new Error(data.message || 'Unknown error occurred');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                showErrorMessage(error.message || 'Something went wrong. Please try again.');
+
+                                // Restore button state
+                                submitBtn.innerHTML = originalText;
+                                submitBtn.disabled = false;
+                            });
+                    }
+
+                    function showSuccessMessage(data) {
+                        const successHtml = `
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle fa-2x mb-3"></i>
+                                <h4>Hostel Added Successfully!</h4>
+                                <p class="mb-2">${data.message}</p>
+                                <hr>
+                                <div class="row">
+                                    <div class="col-md-4"><strong>Hostel Name:</strong> ${data.hostelName}</div>
+                                    <div class="col-md-4"><strong>Total Rooms:</strong> ${data.totalRooms}</div>
+                                    <div class="col-md-4"><strong>Price Range:</strong> ₹${data.priceRange.min} - ₹${data.priceRange.max}</div>
+                                </div>
+                                <p class="mt-3 mb-0"><i class="fas fa-info-circle"></i> Redirecting to owner dashboard...</p>
+                            </div>
+                        `;
+
+                        // Replace form with success message
+                        form.innerHTML = successHtml;
+
+                        // Scroll to top
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+
+                    function showErrorMessage(message) {
+                        const errorHtml = `
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <strong>Error:</strong> ${message}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        `;
+
+                        form.insertAdjacentHTML('afterbegin', errorHtml);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+
+                    // Contact number validation (numbers only)
+                    document.getElementById('contactNumber').addEventListener('input', function (e) {
+                        this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);
+
+                        // Remove invalid state when user starts typing
+                        if (this.value.length > 0) {
+                            this.classList.remove('is-invalid');
+                            const errorFeedback = this.parentNode.querySelector('.invalid-feedback');
+                            if (errorFeedback) errorFeedback.remove();
+                        }
+                    });
+
+                    // Real-time validation feedback
+                    const requiredFields = form.querySelectorAll('input[required], textarea[required], select[required]');
+                    requiredFields.forEach(field => {
+                        field.addEventListener('blur', function () {
+                            if (this.value.trim()) {
+                                this.classList.remove('is-invalid');
+                                this.classList.add('is-valid');
+                                const errorFeedback = this.parentNode.querySelector('.invalid-feedback');
+                                if (errorFeedback) errorFeedback.remove();
+                            }
+                        });
+
+                        field.addEventListener('input', function () {
+                            if (this.classList.contains('is-invalid') && this.value.trim()) {
+                                this.classList.remove('is-invalid');
+                                const errorFeedback = this.parentNode.querySelector('.invalid-feedback');
+                                if (errorFeedback) errorFeedback.remove();
+                            }
+                        });
+                    });
+
+                    // Dynamic room rent validation
+                    const roomInputs = form.querySelectorAll('input[name*="Rooms"], input[name*="Rent"]');
+                    roomInputs.forEach(input => {
+                        input.addEventListener('input', function () {
+                            validateRoomPricing();
+                        });
+                    });
+
+                    function validateRoomPricing() {
+                        const roomTypes = ['single', 'double', 'triple', 'dorm'];
+                        roomTypes.forEach(type => {
+                            const roomsInput = form.querySelector(`input[name="${type}Rooms"]`);
+                            const rentInput = form.querySelector(`input[name="${type}Rent"]`);
+
+                            if (roomsInput && rentInput) {
+                                const rooms = parseInt(roomsInput.value) || 0;
+                                const rent = parseInt(rentInput.value) || 0;
+
+                                if (rooms > 0 && rent <= 0) {
+                                    rentInput.classList.add('is-invalid');
+                                } else {
+                                    rentInput.classList.remove('is-invalid');
+                                }
+                            }
+                        });
+                    }
+
+                    // Auto-save draft functionality (optional enhancement)
+                    let saveTimeout;
+                    form.addEventListener('input', function () {
+                        clearTimeout(saveTimeout);
+                        saveTimeout = setTimeout(() => {
+                            saveDraft();
+                        }, 2000); // Save draft after 2 seconds of inactivity
+                    });
+
+                    function saveDraft() {
+                        const formData = new FormData(form);
+                        const draftData = {};
+
+                        for (let [key, value] of formData.entries()) {
+                            draftData[key] = value;
+                        }
+
+                        localStorage.setItem('hostelFormDraft', JSON.stringify(draftData));
+                        console.log('Draft saved');
+                    }
+
+                    // Load draft on page load
+                    function loadDraft() {
+                        const draft = localStorage.getItem('hostelFormDraft');
+                        if (draft) {
+                            try {
+                                const draftData = JSON.parse(draft);
+                                Object.entries(draftData).forEach(([key, value]) => {
+                                    const input = form.querySelector(`[name="${key}"]`);
+                                    if (input && input.type !== 'file') {
+                                        if (input.type === 'checkbox' || input.type === 'radio') {
+                                            input.checked = input.value === value;
+                                        } else {
+                                            input.value = value;
+                                        }
+                                    }
+                                });
+                            } catch (e) {
+                                console.log('Error loading draft:', e);
+                            }
+                        }
+                    }
+
+                    // Load draft when page loads
+                    loadDraft();
+
+                    // Clear draft when form is successfully submitted
+                    window.addEventListener('beforeunload', function () {
+                        if (form.querySelector('.alert-success')) {
+                            localStorage.removeItem('hostelFormDraft');
+                        }
+                    });
+
+                    console.log('Enhanced hostel form initialized successfully');
+                });
+            </script>
+
+
+</body>
+
+</html>
